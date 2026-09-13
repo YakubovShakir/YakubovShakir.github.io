@@ -53,7 +53,7 @@ body {
   margin-top: 26px;
 }
 .rec-title {
-  display: flex; align-items: baseline; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between;
   flex-wrap: wrap; gap: 10px 24px;
   padding: 20px 0 22px;
   border-bottom: 1px solid var(--rule);
@@ -65,6 +65,14 @@ body {
 }
 .rec-title .seal { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em;
   text-transform: uppercase; color: var(--ink-3); }
+
+.portrait {
+  flex: none; width: 140px; height: 140px;
+  border-radius: 50%; display: block;
+  background: var(--field);
+}
+@media (max-width: 700px) { .portrait { width: 104px; height: 104px; } }
+@media (max-width: 460px) { .portrait { width: 80px; height: 80px; } }
 
 .fields { border-bottom: 1px solid var(--rule); }
 .field {
