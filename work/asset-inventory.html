@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asset inventory platform — Shakir Yakubov</title>
+<meta name="description" content="Built the internal asset-inventory platform for a private investment firm: a fleet of Python and FastAPI services that pull infrastructure state from six h">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>Asset inventory platform</h1>
+      <span class="seal">Infrastructure</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Infrastructure</dd></div>
+      <div class="field"><dt>Stack</dt><dd>Python · FastAPI · Kubernetes · VMware</dd></div>
+      <div class="field"><dt>Code</dt><dd>The employer's property</dd></div>
+      <div class="field"><dt>Status</dt><dd>Shipped · ATON, 2025</dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>Built the internal asset-inventory platform for a private investment firm: a fleet of Python and FastAPI services that pull infrastructure state from six heterogeneous sources (Kubernetes, VMware, a second hypervisor platform, hardware-management and asset-discovery systems). They are exposed through one normalised API.</p>
+    </section>
+    <section class="case-sec">
+      <h2>What the work actually was</h2>
+      <p>The engineering problem was not the integrations but their disagreement. Every source models a host differently, authenticates differently, fails differently, and goes stale on its own schedule.</p>
+      <p>I factored the work into a shared service template, so each new source is a uniform, independently deployable service, with a separate aggregation layer that reconciles identities across sources. Adding a source became a day's work instead of a week's.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <a class="casenav-l" href="address-app.html"><span class="lbl">Previous</span>Address app</a>
+    <span></span>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

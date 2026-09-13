@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TON contract wrappers — Shakir Yakubov</title>
+<meta name="description" content="To deploy a jetton or an NFT collection on TON you have to build the exact message body each contract expects. I wrote my own wrapper classes for the piece">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>TON contract wrappers</h1>
+      <span class="seal">Smart contract</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Smart contract</dd></div>
+      <div class="field"><dt>Stack</dt><dd>TypeScript · @ton/core · @ton/crypto · func-js · Pinata</dd></div>
+      <div class="field"><dt>Code</dt><dd>Open · <a href="https://github.com/YakubovShakir/ton-contract-wrappers" target="_blank" rel="noopener">github.com/YakubovShakir/ton-contract-wrappers</a></dd></div>
+      <div class="field"><dt>Status</dt><dd>Extracted</dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>To deploy a jetton or an NFT collection on TON you have to build the exact message body each contract expects. I wrote my own wrapper classes for the pieces I needed: the wallet, the jetton minter, the collection and a single item.</p>
+      <p>Contracts are compiled from JavaScript with <code>func-js</code>, so the FunC source is part of the build rather than a prebuilt artifact.</p>
+      <p>Around that sits the unglamorous part: metadata has to exist on IPFS before an item can point to it, so pinning happens first; and minting a collection means many sequential messages from one wallet, which runs into API rate limits, so requests are throttled.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <a class="casenav-l" href="betcoin.html"><span class="lbl">Previous</span>Betcoin</a>
+    <a class="casenav-r" href="quantum-eggs.html"><span class="lbl">Next</span>Quantum Eggs</a>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

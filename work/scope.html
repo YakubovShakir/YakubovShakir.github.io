@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope — Shakir Yakubov</title>
+<meta name="description" content="A service that turns many feeds into one daily digest. It collects posts from Telegram channels, YouTube and RSS, filters them with an LLM against a prompt">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>Scope</h1>
+      <span class="seal">Product</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Product</dd></div>
+      <div class="field"><dt>Stack</dt><dd>TypeScript · NestJS · Node workers · Python (faster-whisper) · NATS JetStream · Postgres + Prisma</dd></div>
+      <div class="field"><dt>Code</dt><dd>Not published</dd></div>
+      <div class="field"><dt>Status</dt><dd>Live · paying users</dd></div>
+      <div class="field"><dt>Links</dt><dd><a href="https://scope.sylous.io" target="_blank" rel="noopener">scope.sylous.io</a> · <a href="https://app.scope.sylous.io" target="_blank" rel="noopener">app.scope.sylous.io</a> · <a href="https://netology.ru/programs/trading#/bonuses" target="_blank" rel="noopener">Netology course partner</a></dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>A service that turns many feeds into one daily digest. It collects posts from Telegram channels, YouTube and RSS, filters them with an LLM against a prompt the user writes, and sends the result to email or Telegram.</p>
+      <p>I built all of it myself: backend, frontend, infrastructure and the Telegram bot. It is live and has paying users. It is also a course partner at Netology, one of the largest online education companies in Russia. Students on their trading course get a month of Scope included.</p>
+      <p>The product is in Russian.</p>
+    </section>
+    <section class="case-sec">
+      <h2>How it is built</h2>
+      <p>Event-driven microservices over NATS JetStream on a shared Postgres. One NestJS API is the public entry point; parsers, handlers and delivery run as separate workers, with a Python service for video transcription.</p>
+      <p>Telegram is read over MTProto rather than the Bot API, because the Bot API cannot read a public channel unless the bot is added to it.</p>
+    </section>
+    <div class="ph">
+      <img src="../assets/shots/scope-architecture.png" alt="Scope architecture" decoding="async" onerror="this.remove()">
+      <span class="ph-label">Architecture</span>
+      <span class="ph-path">../assets/shots/scope-architecture.png</span>
+    </div>
+    <section class="case-sec">
+      <h2>What was hard</h2>
+      <p>Cost, not throughput. Every step of the pipeline calls an LLM, so anything wasteful or incorrect ends up on the bill. Junk posts that should never have reached the model, or a retry that quietly pays twice for the same post.</p>
+      <p>Most of the tuning went into sending the model less, not into making it faster.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <span></span>
+    <a class="casenav-r" href="arbitrage.html"><span class="lbl">Next</span>Nine exchanges, one interface</a>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine exchanges, one interface — Shakir Yakubov</title>
+<meta name="description" content="I built a market data engine in Rust. It collects prices from nine exchanges and gives them one common shape.">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>Nine exchanges, one interface</h1>
+      <span class="seal">Market data</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Market data</dd></div>
+      <div class="field"><dt>Stack</dt><dd>Rust 2024 · tokio · tokio-tungstenite · reqwest · prost · dashmap · ring / hmac / sha2</dd></div>
+      <div class="field"><dt>Code</dt><dd>Open · <a href="https://github.com/YakubovShakir/arbitrage-system" target="_blank" rel="noopener">github.com/YakubovShakir/arbitrage-system</a></dd></div>
+      <div class="field"><dt>Status</dt><dd>In rework · 236 commits</dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>I built a market data engine in Rust. It collects prices from nine exchanges and gives them one common shape.</p>
+    </section>
+    <section class="case-sec">
+      <h2>The problem</h2>
+      <p>To find arbitrage you need prices from many exchanges at the same time. I used nine: Binance, Bybit, OKX, Gate, KuCoin, MEXC, Huobi, Bitget and BitMart. The problem is that they are all different. Different transports, different ways to sign requests, different rate limits, and different names for the same trading pair. MEXC sends data as binary protobuf, the others send JSON.</p>
+    </section>
+    <section class="case-sec">
+      <h2>What I did</h2>
+      <p>I put every exchange behind one trait. This way a single worker drives all nine and does not need to know which exchange it is working with. Each exchange only adds its own parts: how it signs requests, its rate limiter, how it maps symbols, its decoder. For MEXC I generated the decoder from 16 <code>.proto</code> files with prost, and it works behind the same interface as the JSON exchanges.</p>
+      <p>Shared state is kept in a concurrent map, so the computation worker does not block the data feeds.</p>
+      <p>I split the services by type of data, not by exchange: tickers, order books, futures, margin, and withdrawal networks. The last one is important. If you cannot move the coin between two exchanges, the spread is not real.</p>
+    </section>
+    <section class="case-sec">
+      <h2>What went wrong</h2>
+      <p>I chose Rust because I expected calculations to be the slow part. When it started running, I saw that the calculations were a few times faster than the exchanges could answer. The bottleneck was not my code, it was the exchange APIs and their rate limits.</p>
+      <p>After that the task changed. The harder part was not speed, but getting nine sources into a consistent state: what to do when one feed stops sending, and how old a price can be before you can still compare it. I rewrote the computation worker, because the first version was built for the wrong problem.</p>
+    </section>
+    <section class="case-sec">
+      <h2>Status</h2>
+      <p>It worked and showed spreads in the terminal on real market data. I did not automate trading. Finding a spread is the easier part. Opening and closing positions adds slippage, partial fills and real money at risk, so I stopped there.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <a class="casenav-l" href="scope.html"><span class="lbl">Previous</span>Scope</a>
+    <a class="casenav-r" href="13floor.html"><span class="lbl">Next</span>13floor</a>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

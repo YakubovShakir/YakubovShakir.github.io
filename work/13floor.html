@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13floor — Shakir Yakubov</title>
+<meta name="description" content="A Telegram mini-app game on TON. Players buy items with Telegram Stars or with TON, some of those items are NFTs, and there is a referral programme that pa">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>13floor</h1>
+      <span class="seal">Payments</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Payments</dd></div>
+      <div class="field"><dt>Stack</dt><dd>Node.js · MongoDB · Redis · @ton/ton · TON Center · grammy</dd></div>
+      <div class="field"><dt>Code</dt><dd>Not published</dd></div>
+      <div class="field"><dt>Status</dt><dd>Shipped</dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>A Telegram mini-app game on TON. Players buy items with Telegram Stars or with TON, some of those items are NFTs, and there is a referral programme that pays commission.</p>
+      <p>I was responsible for the backend: payments, the NFT side, the referral system and the internal admin tools.</p>
+    </section>
+
+    <section class="case-sec">
+      <h2>How payments work</h2>
+      <p>The server never trusts the client about money. Every purchase gets a transaction record that moves through explicit states: awaiting payment, payment received, transferring, complete. A TON payment is confirmed against the chain through TON Center before anything is handed over.</p>
+      <p>Amounts are stored as strings in nanotons rather than numbers, so nothing is lost to floating point.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <a class="casenav-l" href="arbitrage.html"><span class="lbl">Previous</span>Nine exchanges, one interface</a>
+    <a class="casenav-r" href="betcoin.html"><span class="lbl">Next</span>Betcoin</a>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Betcoin — Shakir Yakubov</title>
+<meta name="description" content="A betting platform on BNB Smart Chain. One Vyper contract holds both the BEP-20 token and the betting logic: creating an event with three possible outcomes">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="apple-touch-icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Libre+Franklin:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shell">
+
+  <p class="backlink"><a href="../index.html">&larr; Work</a></p>
+
+  <header class="rec">
+    <div class="rec-title">
+      <h1>Betcoin</h1>
+      <span class="seal">Smart contract</span>
+    </div>
+    <dl class="fields">
+      <div class="field"><dt>Domain</dt><dd>Smart contract</dd></div>
+      <div class="field"><dt>Stack</dt><dd>Vyper · BNB Smart Chain · Vite · React · MetaMask</dd></div>
+      <div class="field"><dt>Code</dt><dd>Open <a href="https://github.com/YakubovShakir/Betcoin" target="_blank" rel="noopener">github.com/YakubovShakir/Betcoin</a></dd></div>
+      <div class="field"><dt>Status</dt><dd>Shipped</dd></div>
+    </dl>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p>A betting platform on BNB Smart Chain. One Vyper contract holds both the BEP-20 token and the betting logic: creating an event with three possible outcomes, taking bets, settling and paying out. It also carries the token launch itself: presale, airdrop, and vesting for the team and marketing addresses.</p>
+      <p>Writing the whole thing as one contract kept deployment simple and let the token and the market share state directly. It also fixed two decisions early that I would make differently today.</p>
+    </section>
+    <section class="case-sec">
+      <h2>What I would change</h2>
+      <p><b>Settlement is trusted, not proven.</b> Each event has an address that decides the outcome. The contract has no way to learn what happened outside, so someone has to tell it. I would settle through an oracle now, or give losers a window to dispute a result before payouts are released.</p>
+      <p><b>Settlement walks every bet.</b> When an event is decided, the contract loops over the whole list of bets to work out the winning and losing pools. The cost of settling grows with the number of players, and an event can only hold so many bets. Letting winners claim their own payout would remove both limits at once.</p>
+    </section>
+  </main>
+
+  <nav class="casenav">
+    <a class="casenav-l" href="13floor.html"><span class="lbl">Previous</span>13floor</a>
+    <a class="casenav-r" href="ton-wrappers.html"><span class="lbl">Next</span>TON contract wrappers</a>
+  </nav>
+
+  <footer>
+    <p>
+      <span>Shakir Yakubov</span>
+      <span>Moscow</span>
+      <span><a href="mailto:yakubovshak@gmail.com" style="color:inherit">yakubovshak@gmail.com</a></span>
+    </p>
+  </footer>
+
+</div>
+
+</body>
+</html>
