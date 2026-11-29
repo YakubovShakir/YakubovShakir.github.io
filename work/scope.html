@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scope — Shakir Yakubov</title>
-<meta name="description" content="A digest service that filters Telegram, YouTube and RSS through an LLM. Built and run alone, live with paying users.">
+<meta name="description" content="A digest service that filtered Telegram, YouTube and RSS through an LLM. Built and run alone, discontinued in November 2026.">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Shakir Yakubov">
 <meta property="og:title" content="Scope — Shakir Yakubov">
-<meta property="og:description" content="A digest service that filters Telegram, YouTube and RSS through an LLM. Built and run alone, live with paying users.">
-<meta property="og:url" content="https://yakubovshak.github.io/work/scope.html">
-<meta property="og:image" content="https://yakubovshak.github.io/assets/og.png">
+<meta property="og:description" content="A digest service that filtered Telegram, YouTube and RSS through an LLM. Built and run alone, discontinued in November 2026.">
+<meta property="og:url" content="https://yakubovshakir.github.io/work/scope.html">
+<meta property="og:image" content="https://yakubovshakir.github.io/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Scope — Shakir Yakubov">
-<meta name="twitter:description" content="A digest service that filters Telegram, YouTube and RSS through an LLM. Built and run alone, live with paying users.">
-<meta name="twitter:image" content="https://yakubovshak.github.io/assets/og.png">
-<link rel="canonical" href="https://yakubovshak.github.io/work/scope.html">
+<meta name="twitter:description" content="A digest service that filtered Telegram, YouTube and RSS through an LLM. Built and run alone, discontinued in November 2026.">
+<meta name="twitter:image" content="https://yakubovshakir.github.io/assets/og.png">
+<link rel="canonical" href="https://yakubovshakir.github.io/work/scope.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="apple-touch-icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,21 +43,21 @@
       <div class="field"><dt>Domain</dt><dd>Product</dd></div>
       <div class="field"><dt>Stack</dt><dd>TypeScript · NestJS · Node workers · Python (faster-whisper) · NATS JetStream · Postgres + Prisma</dd></div>
       <div class="field"><dt>Code</dt><dd>Not published</dd></div>
-      <div class="field"><dt>Status</dt><dd>Live · paying users</dd></div>
-      <div class="field"><dt>Links</dt><dd><a href="https://scope.sylous.io" target="_blank" rel="noopener">scope.sylous.io</a> · <a href="https://app.scope.sylous.io" target="_blank" rel="noopener">app.scope.sylous.io</a> · <a href="https://netology.ru/programs/trading#/bonuses" target="_blank" rel="noopener">Netology course partner</a></dd></div>
+      <div class="field"><dt>Status</dt><dd>Discontinued · ran until November 2026</dd></div>
+      <div class="field"><dt>Links</dt><dd><a href="https://netology.ru/programs/trading#/bonuses" target="_blank" rel="noopener">Netology course partner</a></dd></div>
     </dl>
   </header>
 
   <main id="main">
     <section class="intro">
-      <p>A service that turns many feeds into one daily digest. It collects posts from Telegram channels, YouTube and RSS, filters them with an LLM against a prompt the user writes, and sends the result to email or Telegram.</p>
-      <p>I built all of it myself: backend, frontend, infrastructure and the Telegram bot. It is live and has paying users. It is also a course partner at Netology, one of the largest online education companies in Russia. Students on their trading course get a month of Scope included.</p>
-      <p>The product is in Russian.</p>
+      <p>A service that turned many feeds into one daily digest. It collected posts from Telegram channels, YouTube and RSS, filtered them with an LLM against a prompt the user wrote, and sent the result to email or Telegram.</p>
+      <p>I built all of it myself: backend, frontend, infrastructure and the Telegram bot. It ran until November 2026 and had paying users. It was also a course partner at Netology, one of the largest online education companies in Russia. Students on their trading course got a month of Scope included.</p>
+      <p>The product was in Russian.</p>
     </section>
     <section class="case-sec">
-      <h2>How it is built</h2>
-      <p>Event-driven microservices over NATS JetStream on a shared Postgres. One NestJS API is the public entry point; parsers, handlers and delivery run as separate workers, with a Python service for video transcription.</p>
-      <p>Telegram is read over MTProto rather than the Bot API, because the Bot API cannot read a public channel unless the bot is added to it.</p>
+      <h2>How it was built</h2>
+      <p>Event-driven microservices over NATS JetStream on a shared Postgres. One NestJS API was the public entry point; parsers, handlers and delivery ran as separate workers, with a Python service for video transcription.</p>
+      <p>Telegram was read over MTProto rather than the Bot API, because the Bot API cannot read a public channel unless the bot is added to it.</p>
     </section>
     <div class="ph">
       <img src="../assets/shots/scope-architecture.png" alt="Scope architecture" decoding="async" onerror="this.remove()">
@@ -66,7 +66,7 @@
     </div>
     <section class="case-sec">
       <h2>What was hard</h2>
-      <p>Cost, not throughput. Every step of the pipeline calls an LLM, so anything wasteful or incorrect ends up on the bill. Junk posts that should never have reached the model, or a retry that quietly pays twice for the same post.</p>
+      <p>Cost, not throughput. Every step of the pipeline called an LLM, so anything wasteful or incorrect ended up on the bill. Junk posts that should never have reached the model, or a retry that quietly paid twice for the same post.</p>
       <p>Most of the tuning went into sending the model less, not into making it faster.</p>
     </section>
   </main>
