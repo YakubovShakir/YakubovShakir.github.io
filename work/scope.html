@@ -66,8 +66,8 @@
     </div>
     <section class="case-sec">
       <h2>What was hard</h2>
-      <p>Cost, not throughput. Every step of the pipeline called an LLM, so anything wasteful or incorrect ended up on the bill. Junk posts that should never have reached the model, or a retry that quietly paid twice for the same post.</p>
-      <p>Most of the tuning went into sending the model less, not into making it faster.</p>
+      <p>Every step of the pipeline was a billed model call, and the bill was mine. A junk post that should never have reached the model, or a retry that paid a second time for the same post, both came out of the subscription revenue.</p>
+      <p>The work went into cutting tokens per call: filtering before the model rather than after it, and making retries idempotent so a repeat could not pay twice.</p>
     </section>
   </main>
 

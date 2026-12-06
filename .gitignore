@@ -3,3 +3,7 @@
 **/.DS_Store
 output/
 tmp/
+
+# CV stays out of the published site; the source lives in ~/Documents/cv-source/
+cv.html
+cv-ru.html
